@@ -10,5 +10,9 @@
   "entity.seacurse.banner_boat": "Sea Boat with Banner",
   "entity.seacurse.chest_boat": "Sea Boat with Chest",
   "item.seacurse.sea_boat": "Sea Boat",
-  "entity.seacurse.sea_boat": "Sea Boat"
+  "entity.seacurse.sea_boat": "Sea Boat",
+  "item.seacurse.ancient_tome": "Ancient Tome",
+  "item.seacurse.void_energy": "Void Energy",
+  "item.seacurse.void_sandwich": "Void Sandwich",
+  "effect.seacurse.shadow_shield": "Shadow Hearts"
 }

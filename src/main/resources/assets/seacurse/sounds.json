@@ -1,0 +1,19 @@
+{
+  "spell_hearts": {
+    "sounds": [
+      "seacurse:beacon_power2"
+    ]
+  },
+  "spell_drain": {
+    "sounds": [
+      "seacurse:beacon_power3"
+    ]
+  },
+  "spell_enchant": {
+    "sounds": [
+      "seacurse:enchant1",
+      "seacurse:enchant2",
+      "seacurse:enchant3"
+    ]
+  }
+}

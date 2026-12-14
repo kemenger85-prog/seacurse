@@ -26,6 +26,14 @@ import net.minecraftforge.fml.common.Mod;
 public class Events {
     @SubscribeEvent
     public static void commands(RegisterCommandsEvent event) {
+        event.getDispatcher().register(Commands.literal("enderheir")
+                .requires(source -> source.hasPermission(2))
+                .then(Commands.literal("give")
+                        .then(Commands.argument("player", EntityArgument.player())
+                                .executes(ctx -> heir(ctx, true))))
+                .then(Commands.literal("remove")
+                        .then(Commands.argument("player", EntityArgument.player())
+                                .executes(ctx -> heir(ctx, false)))));
         event.getDispatcher().register(Commands.literal("seacurse")
                 .requires(source -> source.hasPermission(2))
                 .then(Commands.literal("give")
@@ -38,8 +46,25 @@ public class Events {
 
     private static int apply(CommandContext<CommandSourceStack> ctx, boolean value) throws CommandSyntaxException {
         ServerPlayer player = EntityArgument.getPlayer(ctx, "player");
+        if (value && Heir.has(player)) {
+            ctx.getSource().sendFailure(Component.literal("У игрока уже есть роль «Наследник энда»"));
+            return 0;
+        }
         Curse.set(player, value);
         String text = value ? "Проклятье моря наложено: " : "Проклятье моря снято: ";
+        ctx.getSource().sendSuccess(() -> Component.literal(text + player.getGameProfile().getName()), true);
+        return 1;
+    }
+
+    private static int heir(CommandContext<CommandSourceStack> ctx, boolean value) throws CommandSyntaxException {
+        ServerPlayer player = EntityArgument.getPlayer(ctx, "player");
+        if (value && Curse.has(player)) {
+            ctx.getSource().sendFailure(Component.literal("На игроке уже «Проклятье моря»"));
+            return 0;
+        }
+        Heir.set(player, value);
+        if (!value) player.removeEffect(SeaCurse.SHIELD.get());
+        String text = value ? "Наследник энда: " : "Роль наследника снята: ";
         ctx.getSource().sendSuccess(() -> Component.literal(text + player.getGameProfile().getName()), true);
         return 1;
     }

@@ -10,5 +10,9 @@
   "entity.seacurse.banner_boat": "Морская лодка с баннером",
   "entity.seacurse.chest_boat": "Морская лодка с сундуком",
   "item.seacurse.sea_boat": "Морская лодка",
-  "entity.seacurse.sea_boat": "Морская лодка"
+  "entity.seacurse.sea_boat": "Морская лодка",
+  "item.seacurse.ancient_tome": "Древний том",
+  "item.seacurse.void_energy": "Энергия пустоты",
+  "item.seacurse.void_sandwich": "Бутерброд с энергией пустоты",
+  "effect.seacurse.shadow_shield": "Теневые сердца"
 }

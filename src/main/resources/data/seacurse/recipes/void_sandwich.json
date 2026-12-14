@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:bread"
+    },
+    {
+      "item": "seacurse:void_energy"
+    }
+  ],
+  "result": {
+    "item": "seacurse:void_sandwich"
+  }
+}
