@@ -1,5 +1,6 @@
 package ru.seacurse;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -62,22 +63,45 @@ public class TomeItem extends Item {
             say(player, "Теневые сердца уже с тобой");
             return;
         }
-        if (!pay(player, "heartsReady", 6000, 5)) return;
+        if (!pay(player, "heartsReady", 1200, 5)) return;
         player.removeEffect(SeaCurse.SHIELD.get());
         player.addEffect(new MobEffectInstance(SeaCurse.SHIELD.get(), -1, 5, false, false, true));
         sounds(player, SeaCurse.HEARTS_SOUND.get());
     }
 
     private void drain(ServerPlayer player) {
-        if (!pay(player, "drainReady", 3600, 8)) return;
+        if (!pay(player, "drainReady", 2400, 8)) return;
         for (LivingEntity target : player.level().getEntitiesOfClass(LivingEntity.class,
                 player.getBoundingBox().inflate(10.0),
                 e -> e != player && e.distanceTo(player) <= 10.0F && (e instanceof Player || e instanceof Enemy))) {
-            target.addEffect(new MobEffectInstance(MobEffects.WITHER, 100, 0), player);
+            target.addEffect(new MobEffectInstance(MobEffects.WITHER, 200, 0), player);
         }
         ((ServerLevel) player.level()).sendParticles(ParticleTypes.PORTAL,
                 player.getX(), player.getY() + 1, player.getZ(), 200, 4.0, 1.0, 4.0, 0.1);
+        souls(player);
         sounds(player, SeaCurse.DRAIN_SOUND.get());
+    }
+
+    /* души вылетают из пола по всему радиусу заклинания */
+    private static void souls(ServerPlayer player) {
+        ServerLevel level = player.serverLevel();
+        for (int i = 0; i < 120; i++) {
+            double angle = player.getRandom().nextDouble() * Math.PI * 2;
+            double dist = Math.sqrt(player.getRandom().nextDouble()) * 10.0;
+            double x = player.getX() + Math.cos(angle) * dist;
+            double z = player.getZ() + Math.sin(angle) * dist;
+            BlockPos pos = BlockPos.containing(x, player.getY() + 3, z);
+            // ищем ближайший пол под этой точкой
+            for (int down = 0; down < 8; down++, pos = pos.below()) {
+                BlockPos below = pos.below();
+                if (level.getBlockState(pos).getCollisionShape(level, pos).isEmpty()
+                        && !level.getBlockState(below).getCollisionShape(level, below).isEmpty()) {
+                    // количество 0: последние три числа задают направление полёта
+                    level.sendParticles(ParticleTypes.SOUL, x, pos.getY() + 0.1, z, 0, 0.0, 1.0, 0.0, 0.08);
+                    break;
+                }
+            }
+        }
     }
 
     /* проверяет перезарядку и энергию, списывает и то и другое */
