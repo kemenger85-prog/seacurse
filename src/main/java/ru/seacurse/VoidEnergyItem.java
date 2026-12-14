@@ -1,6 +1,7 @@
 package ru.seacurse;
 
-import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.LivingEntity;
@@ -27,15 +28,10 @@ public class VoidEnergyItem extends Item {
     }
 
     @Override
-    public SoundEvent getEatingSound() {
-        return SeaCurse.EAT_SOUND.get();
-    }
-
-    @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        // на клиенте роль неизвестна, поэтому решает сервер
-        if (!player.canEat(false) || (!level.isClientSide && !Heir.has(player))) {
+        // метка есть и на клиенте, и на сервере: у обычного игрока еда даже не начнётся
+        if (!player.hasEffect(SeaCurse.HEIR_MARK.get()) || !player.canEat(false)) {
             return InteractionResultHolder.pass(stack);
         }
         player.startUsingItem(hand);
@@ -46,6 +42,8 @@ public class VoidEnergyItem extends Item {
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
         if (!level.isClientSide && entity instanceof Player player && Heir.has(player)) {
             player.getFoodData().eat(1, 0.0F);
+            level.playSound(null, player.getX(), player.getY(), player.getZ(),
+                    SoundEvents.PLAYER_BURP, SoundSource.PLAYERS, 0.5F, 1.0F);
             if (!player.getAbilities().instabuild) stack.shrink(1);
         }
         return stack;

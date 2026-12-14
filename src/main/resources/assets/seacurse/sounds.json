@@ -15,12 +15,5 @@
       "seacurse:enchant2",
       "seacurse:enchant3"
     ]
-  },
-  "eat_energy": {
-    "sounds": [
-      "seacurse:soul_eat1",
-      "seacurse:soul_eat2",
-      "seacurse:soul_eat3"
-    ]
   }
 }

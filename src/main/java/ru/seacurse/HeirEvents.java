@@ -42,6 +42,11 @@ public class HeirEvents {
             player.serverLevel().sendParticles(ParticleTypes.PORTAL,
                     player.getX(), player.getY() + 0.8, player.getZ(), holding ? 8 : 2, 0.3, 0.5, 0.3, 0.3);
         }
+        if (heir && !player.hasEffect(SeaCurse.HEIR_MARK.get())) {
+            player.addEffect(new MobEffectInstance(SeaCurse.HEIR_MARK.get(), -1, 0, false, false, false));
+        } else if (!heir && player.hasEffect(SeaCurse.HEIR_MARK.get())) {
+            player.removeEffect(SeaCurse.HEIR_MARK.get());
+        }
         if (holding && !heir) {
             refresh(player, MobEffects.WITHER, 1, 45);
             refresh(player, MobEffects.BLINDNESS, 80, 100);
