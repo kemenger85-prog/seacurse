@@ -1,0 +1,13 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="seacurse"
+version="1.0.0"
+displayName="Sea Curse"
+
+[[mods]]
+modId="president"
+version="1.0.0"
+displayName="President Cane"

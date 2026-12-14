@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "seacurse:block/docks_side",
+    "up": "seacurse:block/docks_top",
+    "down": "seacurse:block/docks_bottom",
+    "north": "seacurse:block/docks_side",
+    "south": "seacurse:block/docks_side",
+    "east": "seacurse:block/docks_net",
+    "west": "seacurse:block/docks_net"
+  }
+}

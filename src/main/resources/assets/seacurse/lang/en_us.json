@@ -1,0 +1,14 @@
+{
+  "block.seacurse.docks": "Sailor's Table",
+  "item.seacurse.furnace_boat": "Sea Boat with Motor",
+  "item.seacurse.big_boat": "Large Sea Boat",
+  "item.seacurse.banner_boat": "Sea Boat with Banner",
+  "item.seacurse.chest_boat": "Sea Boat with Chest",
+  "item.seacurse.saber": "Saber",
+  "entity.seacurse.furnace_boat": "Sea Boat with Motor",
+  "entity.seacurse.big_boat": "Large Sea Boat",
+  "entity.seacurse.banner_boat": "Sea Boat with Banner",
+  "entity.seacurse.chest_boat": "Sea Boat with Chest",
+  "item.seacurse.sea_boat": "Sea Boat",
+  "entity.seacurse.sea_boat": "Sea Boat"
+}

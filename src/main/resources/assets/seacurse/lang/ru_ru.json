@@ -1,0 +1,14 @@
+{
+  "block.seacurse.docks": "Стол моряка",
+  "item.seacurse.furnace_boat": "Морская лодка с моторчиком",
+  "item.seacurse.big_boat": "Большая морская лодка",
+  "item.seacurse.banner_boat": "Морская лодка с баннером",
+  "item.seacurse.chest_boat": "Морская лодка с сундуком",
+  "item.seacurse.saber": "Сабля",
+  "entity.seacurse.furnace_boat": "Морская лодка с моторчиком",
+  "entity.seacurse.big_boat": "Большая морская лодка",
+  "entity.seacurse.banner_boat": "Морская лодка с баннером",
+  "entity.seacurse.chest_boat": "Морская лодка с сундуком",
+  "item.seacurse.sea_boat": "Морская лодка",
+  "entity.seacurse.sea_boat": "Морская лодка"
+}
