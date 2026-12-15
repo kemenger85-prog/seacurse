@@ -60,7 +60,7 @@ public class WolfEvents {
             return;
         }
         if (!player.getAbilities().instabuild) event.getItemStack().shrink(1);
-        player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 60, 0));
+        player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 0));
         ServerLevel level = player.serverLevel();
         level.playSound(null, player.getX(), player.getY(), player.getZ(),
                 SoundEvents.GENERIC_EAT, SoundSource.PLAYERS, 0.8F, 1.0F);
@@ -97,7 +97,7 @@ public class WolfEvents {
         if (player instanceof ServerPlayer server && event.getPos() != null) {
             server.setRespawnPosition(server.level().dimension(), event.getPos(), server.getYRot(), false, true);
         }
-        player.displayClientMessage(Component.literal("Полнолуние: волк не может уснуть"), true);
+        player.displayClientMessage(Component.literal("Полнолуние, не время для сна"), true);
         event.setResult(Player.BedSleepingProblem.OTHER_PROBLEM);
     }
 }

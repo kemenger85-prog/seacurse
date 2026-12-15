@@ -58,8 +58,9 @@ public class Trade {
         ItemStack pack = findPack(player);
         int cost = business ? 3 : 5;
         if (pack != null) {
-            if (player.getCooldowns().isOnCooldown(pack.getItem())) {
-                player.displayClientMessage(Component.literal("Пачка купюр ещё перезаряжается"), true);
+            long wait = CashBundleItem.cooldownLeft(pack, player.level().getGameTime());
+            if (wait > 0) {
+                player.displayClientMessage(Component.literal("Эта пачка перезаряжается: " + (wait / 20 + 1) + " с"), true);
                 pack = null;
             } else if (pack.getMaxDamage() - pack.getDamageValue() < cost) {
                 player.displayClientMessage(Component.literal("В пачке мало купюр для тебя"), true);
@@ -120,7 +121,6 @@ public class Trade {
             session.offers.set(i, original);
         }
         if (trades == 0) return;
-        player.getCooldowns().addCooldown(SeaCurse.CASH_BUNDLE.get(), COOLDOWN);
         int damage = session.pack.getDamageValue() + session.cost * trades;
         if (damage >= session.pack.getMaxDamage()) {
             player.displayClientMessage(Component.literal("Пачка купюр закончилась"), true);
@@ -129,6 +129,7 @@ public class Trade {
         ItemStack rest = session.pack.copy();
         rest.setCount(1);
         rest.setDamageValue(damage);
+        rest.getOrCreateTag().putLong(CashBundleItem.READY, player.level().getGameTime() + COOLDOWN);
         if (!player.getInventory().add(rest)) player.drop(rest, false);
     }
 
