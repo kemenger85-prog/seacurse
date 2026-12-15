@@ -26,6 +26,14 @@ import net.minecraftforge.fml.common.Mod;
 public class Events {
     @SubscribeEvent
     public static void commands(RegisterCommandsEvent event) {
+        event.getDispatcher().register(Commands.literal("business")
+                .requires(source -> source.hasPermission(2))
+                .then(Commands.literal("give")
+                        .then(Commands.argument("player", EntityArgument.player())
+                                .executes(ctx -> business(ctx, true))))
+                .then(Commands.literal("remove")
+                        .then(Commands.argument("player", EntityArgument.player())
+                                .executes(ctx -> business(ctx, false)))));
         event.getDispatcher().register(Commands.literal("enderheir")
                 .requires(source -> source.hasPermission(2))
                 .then(Commands.literal("give")
@@ -46,8 +54,8 @@ public class Events {
 
     private static int apply(CommandContext<CommandSourceStack> ctx, boolean value) throws CommandSyntaxException {
         ServerPlayer player = EntityArgument.getPlayer(ctx, "player");
-        if (value && Heir.has(player)) {
-            ctx.getSource().sendFailure(Component.literal("У игрока уже есть роль «Наследник энда»"));
+        if (value && (Heir.has(player) || Business.has(player))) {
+            ctx.getSource().sendFailure(Component.literal("У игрока уже есть другая роль"));
             return 0;
         }
         Curse.set(player, value);
@@ -56,10 +64,22 @@ public class Events {
         return 1;
     }
 
+    private static int business(CommandContext<CommandSourceStack> ctx, boolean value) throws CommandSyntaxException {
+        ServerPlayer player = EntityArgument.getPlayer(ctx, "player");
+        if (value && (Curse.has(player) || Heir.has(player))) {
+            ctx.getSource().sendFailure(Component.literal("У игрока уже есть другая роль"));
+            return 0;
+        }
+        Business.set(player, value);
+        String text = value ? "Бизнесмен: " : "Роль бизнесмена снята: ";
+        ctx.getSource().sendSuccess(() -> Component.literal(text + player.getGameProfile().getName()), true);
+        return 1;
+    }
+
     private static int heir(CommandContext<CommandSourceStack> ctx, boolean value) throws CommandSyntaxException {
         ServerPlayer player = EntityArgument.getPlayer(ctx, "player");
-        if (value && Curse.has(player)) {
-            ctx.getSource().sendFailure(Component.literal("На игроке уже «Проклятье моря»"));
+        if (value && (Curse.has(player) || Business.has(player))) {
+            ctx.getSource().sendFailure(Component.literal("У игрока уже есть другая роль"));
             return 0;
         }
         Heir.set(player, value);

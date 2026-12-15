@@ -8,7 +8,10 @@ import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.vehicle.Boat;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.*;
+import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -62,6 +65,10 @@ public class SeaCurse {
     public static final RegistryObject<Item> VOID_ENERGY = ITEMS.register("void_energy", VoidEnergyItem::new);
     public static final RegistryObject<Item> SANDWICH = ITEMS.register("void_sandwich", SandwichItem::new);
     public static final RegistryObject<MobEffect> SHIELD = EFFECTS.register("shadow_shield", ShieldEffect::new);
+    public static final RegistryObject<Item> CASH_BUNDLE = ITEMS.register("cash_bundle", CashBundleItem::new);
+    static final DeferredRegister<RecipeSerializer<?>> RECIPES = DeferredRegister.create(Registries.RECIPE_SERIALIZER, ID);
+    public static final RegistryObject<RecipeSerializer<BundleRecipe>> BUNDLE_RECIPE = RECIPES.register("cash_bundle",
+            () -> new SimpleCraftingRecipeSerializer<>(BundleRecipe::new));
     public static final RegistryObject<MobEffect> HEIR_MARK = EFFECTS.register("heir_mark", HeirMarkEffect::new);
     public static final RegistryObject<SoundEvent> HEARTS_SOUND = sound("spell_hearts");
     public static final RegistryObject<SoundEvent> DRAIN_SOUND = sound("spell_drain");
@@ -87,6 +94,7 @@ public class SeaCurse {
         ITEMS.register(bus);
         ENTITIES.register(bus);
         MENUS.register(bus);
+        RECIPES.register(bus);
         EFFECTS.register(bus);
         SOUNDS.register(bus);
         bus.addListener(this::tabs);
