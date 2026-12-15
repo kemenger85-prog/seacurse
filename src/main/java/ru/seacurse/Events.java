@@ -26,6 +26,14 @@ import net.minecraftforge.fml.common.Mod;
 public class Events {
     @SubscribeEvent
     public static void commands(RegisterCommandsEvent event) {
+        event.getDispatcher().register(Commands.literal("wolf")
+                .requires(source -> source.hasPermission(2))
+                .then(Commands.literal("give")
+                        .then(Commands.argument("player", EntityArgument.player())
+                                .executes(ctx -> wolf(ctx, true))))
+                .then(Commands.literal("remove")
+                        .then(Commands.argument("player", EntityArgument.player())
+                                .executes(ctx -> wolf(ctx, false)))));
         event.getDispatcher().register(Commands.literal("business")
                 .requires(source -> source.hasPermission(2))
                 .then(Commands.literal("give")
@@ -54,7 +62,7 @@ public class Events {
 
     private static int apply(CommandContext<CommandSourceStack> ctx, boolean value) throws CommandSyntaxException {
         ServerPlayer player = EntityArgument.getPlayer(ctx, "player");
-        if (value && (Heir.has(player) || Business.has(player))) {
+        if (value && Roles.any(player)) {
             ctx.getSource().sendFailure(Component.literal("У игрока уже есть другая роль"));
             return 0;
         }
@@ -64,9 +72,21 @@ public class Events {
         return 1;
     }
 
+    private static int wolf(CommandContext<CommandSourceStack> ctx, boolean value) throws CommandSyntaxException {
+        ServerPlayer player = EntityArgument.getPlayer(ctx, "player");
+        if (value && Roles.any(player)) {
+            ctx.getSource().sendFailure(Component.literal("У игрока уже есть другая роль"));
+            return 0;
+        }
+        WolfRole.set(player, value);
+        String text = value ? "Волк: " : "Роль волка снята: ";
+        ctx.getSource().sendSuccess(() -> Component.literal(text + player.getGameProfile().getName()), true);
+        return 1;
+    }
+
     private static int business(CommandContext<CommandSourceStack> ctx, boolean value) throws CommandSyntaxException {
         ServerPlayer player = EntityArgument.getPlayer(ctx, "player");
-        if (value && (Curse.has(player) || Heir.has(player))) {
+        if (value && Roles.any(player)) {
             ctx.getSource().sendFailure(Component.literal("У игрока уже есть другая роль"));
             return 0;
         }
@@ -78,7 +98,7 @@ public class Events {
 
     private static int heir(CommandContext<CommandSourceStack> ctx, boolean value) throws CommandSyntaxException {
         ServerPlayer player = EntityArgument.getPlayer(ctx, "player");
-        if (value && (Curse.has(player) || Business.has(player))) {
+        if (value && Roles.any(player)) {
             ctx.getSource().sendFailure(Component.literal("У игрока уже есть другая роль"));
             return 0;
         }
