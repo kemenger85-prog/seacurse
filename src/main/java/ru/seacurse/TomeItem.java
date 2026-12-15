@@ -63,14 +63,14 @@ public class TomeItem extends Item {
             say(player, "Теневые сердца уже с тобой");
             return;
         }
-        if (!pay(player, "heartsReady", 1200, 5)) return;
+        if (!pay(player, "heartsReady", 1200, 1)) return;
         player.removeEffect(SeaCurse.SHIELD.get());
         player.addEffect(new MobEffectInstance(SeaCurse.SHIELD.get(), -1, 5, false, false, true));
         sounds(player, SeaCurse.HEARTS_SOUND.get());
     }
 
     private void drain(ServerPlayer player) {
-        if (!pay(player, "drainReady", 2400, 8)) return;
+        if (!pay(player, "drainReady", 2400, 3)) return;
         for (LivingEntity target : player.level().getEntitiesOfClass(LivingEntity.class,
                 player.getBoundingBox().inflate(10.0),
                 e -> e != player && e.distanceTo(player) <= 10.0F && (e instanceof Player || e instanceof Enemy))) {

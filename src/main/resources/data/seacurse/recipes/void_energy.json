@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "seacurse:ender_soul"
+    },
+    {
+      "item": "seacurse:ender_soul"
+    },
+    {
+      "item": "seacurse:ender_soul"
+    },
+    {
+      "item": "seacurse:ender_soul"
+    }
+  ],
+  "result": {
+    "item": "seacurse:void_energy"
+  }
+}

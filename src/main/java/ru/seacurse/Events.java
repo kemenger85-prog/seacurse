@@ -78,6 +78,15 @@ public class Events {
         }
     }
 
+    @SubscribeEvent
+    public static void pie(LivingEntityUseItemEvent.Finish event) {
+        if (event.getEntity() instanceof ServerPlayer player && Heir.has(player)
+                && event.getItem().is(Items.PUMPKIN_PIE)) {
+            player.addEffect(new MobEffectInstance(MobEffects.POISON, 200, 0));
+            player.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 260, 0));
+        }
+    }
+
     private static boolean forbidden(Entity entity) {
         return entity instanceof AbstractMinecart
                 || (entity instanceof Boat && !(entity instanceof SeaVessel));

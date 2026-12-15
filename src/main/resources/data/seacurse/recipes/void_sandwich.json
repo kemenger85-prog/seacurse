@@ -2,10 +2,13 @@
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
     {
-      "item": "minecraft:bread"
+      "item": "seacurse:ender_soul"
     },
     {
-      "item": "seacurse:void_energy"
+      "item": "seacurse:ender_soul"
+    },
+    {
+      "item": "minecraft:bread"
     }
   ],
   "result": {

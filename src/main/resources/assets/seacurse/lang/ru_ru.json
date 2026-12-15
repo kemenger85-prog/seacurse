@@ -11,9 +11,10 @@
   "entity.seacurse.chest_boat": "Морская лодка с сундуком",
   "item.seacurse.sea_boat": "Морская лодка",
   "entity.seacurse.sea_boat": "Морская лодка",
-  "item.seacurse.ancient_tome": "Древний том",
+  "item.seacurse.ancient_tome": "Том Энда",
   "item.seacurse.void_energy": "Энергия пустоты",
-  "item.seacurse.void_sandwich": "Бутерброд с энергией пустоты",
+  "item.seacurse.void_sandwich": "Бутерброд с душами Энда",
   "effect.seacurse.shadow_shield": "Теневые сердца",
-  "effect.seacurse.heir_mark": "Наследник энда"
+  "effect.seacurse.heir_mark": "Наследник энда",
+  "item.seacurse.ender_soul": "Душа Энда"
 }

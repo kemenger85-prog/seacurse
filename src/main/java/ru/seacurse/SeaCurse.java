@@ -57,6 +57,8 @@ public class SeaCurse {
     static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, ID);
 
     public static final RegistryObject<Item> TOME = ITEMS.register("ancient_tome", TomeItem::new);
+    public static final RegistryObject<Item> ENDER_SOUL = ITEMS.register("ender_soul",
+            () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> VOID_ENERGY = ITEMS.register("void_energy", VoidEnergyItem::new);
     public static final RegistryObject<Item> SANDWICH = ITEMS.register("void_sandwich", SandwichItem::new);
     public static final RegistryObject<MobEffect> SHIELD = EFFECTS.register("shadow_shield", ShieldEffect::new);

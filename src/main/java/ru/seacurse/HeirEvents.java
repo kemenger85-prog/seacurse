@@ -99,13 +99,10 @@ public class HeirEvents {
             return;
         }
         if (!(event.getSource().getEntity() instanceof ServerPlayer killer) || !Heir.has(killer)) return;
-        int amount = 0;
-        if (dead instanceof EnderMan) amount = 1 + dead.getRandom().nextInt(2);
-        else if (dead instanceof Endermite) amount = 1;
-        else if (dead instanceof Shulker) amount = 2 + dead.getRandom().nextInt(2);
+        int amount = (dead instanceof EnderMan || dead instanceof Endermite || dead instanceof Shulker) ? 1 : 0;
         if (amount > 0) {
             event.getDrops().add(new ItemEntity(dead.level(), dead.getX(), dead.getY(), dead.getZ(),
-                    new ItemStack(SeaCurse.VOID_ENERGY.get(), amount)));
+                    new ItemStack(SeaCurse.ENDER_SOUL.get(), amount)));
         }
     }
 
